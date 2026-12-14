@@ -1,5 +1,6 @@
 package com.pauta.aplicacao.service;
 
+import com.pauta.aplicacao.DTO.UsuarioResponseDTO;
 import com.pauta.aplicacao.model.Usuario;
 import com.pauta.aplicacao.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,8 +26,11 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
-    public List<Usuario> listarUsuarios() {
-        return usuarioRepository.findAll();
+    public List<UsuarioResponseDTO> listarUsuarios() {
+        return usuarioRepository.findAll()
+                .stream()
+                .map(usuario -> new UsuarioResponseDTO(usuario))
+                .toList();
     }
 
     public void deletarUsuarioPorId(Long id) {
