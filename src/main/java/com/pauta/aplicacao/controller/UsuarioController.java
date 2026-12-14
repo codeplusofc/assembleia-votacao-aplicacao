@@ -1,5 +1,6 @@
 package com.pauta.aplicacao.controller;
 
+import com.pauta.aplicacao.DTO.UsuarioResponseDTO;
 import com.pauta.aplicacao.model.Usuario;
 import com.pauta.aplicacao.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +16,7 @@ public class UsuarioController {
     private UsuarioService usuarioService;
 
     @GetMapping
-    public List<Usuario> listarUsuarios() {
+    public List<UsuarioResponseDTO> listarUsuarios() {
      return usuarioService.listarUsuarios();
     }
 
