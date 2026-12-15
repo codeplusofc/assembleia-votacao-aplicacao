@@ -25,15 +25,15 @@ public class VotoService {
     }
 
     public Voto registrarVoto(Voto voto) {
-        if (voto == null || voto.usuario == null || voto.pauta == null
-                || voto.usuario.getId() == null || voto.pauta.getId() == null) {
+        if (voto.getUsuario() == null || voto.getUsuario() == null || voto.getPauta() == null
+                || voto.getUsuario().getId() == null || voto.getPauta().getId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dados do voto inválidos");
         }
 
-        var usuario = usuarioRepository.findById(voto.usuario.getId())
+        var usuario = usuarioRepository.findById(voto.getUsuario().getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
 
-        var pauta = pautaRepository.findById(voto.pauta.getId())
+        var pauta = pautaRepository.findById(voto.getPauta().getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pauta não encontrada"));
 
         if (votoRepository.existsByUsuarioIdAndPautaId(usuario.getId(), pauta.getId())) {
