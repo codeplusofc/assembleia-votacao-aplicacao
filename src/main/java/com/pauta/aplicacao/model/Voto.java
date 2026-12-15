@@ -7,15 +7,15 @@ public class Voto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    public Long id;
+    private Long id;
 
     @ManyToOne
-    public Usuario usuario;
+    private Usuario usuario;
 
     @ManyToOne
-    public Pauta pauta;
+    private Pauta pauta;
 
-    public boolean voto;
+    private boolean voto;
 
     public boolean isVoto() {
         return voto;

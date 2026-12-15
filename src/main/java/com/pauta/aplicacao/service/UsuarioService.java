@@ -16,14 +16,15 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    public Usuario criarUsuario(Usuario usuario) {
+    public UsuarioResponseDTO criarUsuario(Usuario usuario) {
         if (usuarioRepository.existsByNome(usuario.getNome())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Já existe um usuário com este nome"
             );
         }
-        return usuarioRepository.save(usuario);
+         usuarioRepository.save(usuario);
+        return new UsuarioResponseDTO(usuario);
     }
 
     public List<UsuarioResponseDTO> listarUsuarios() {
@@ -37,11 +38,13 @@ public class UsuarioService {
         usuarioRepository.deleteById(id);
     }
 
-    public Usuario buscarPorId(Long id) {
-        return usuarioRepository.findById(id)
+    public UsuarioResponseDTO buscarPorId(Long id) {
+        Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Usuário com ID " + id + " não encontrado."
                 ));
+        return new UsuarioResponseDTO(usuario);
+
     }
 }

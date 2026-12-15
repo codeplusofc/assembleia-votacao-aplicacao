@@ -21,12 +21,12 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public Usuario buscarPorId(@PathVariable Long id) {
+    public UsuarioResponseDTO buscarPorId(@PathVariable Long id) {
         return usuarioService.buscarPorId(id);
     }
 
     @PostMapping
-    public Usuario criarUsuario(@RequestBody Usuario usuario) {
+    public UsuarioResponseDTO criarUsuario(@RequestBody Usuario usuario) {
         return usuarioService.criarUsuario(usuario);
 
     }
