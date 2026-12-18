@@ -3,7 +3,13 @@ package com.pauta.aplicacao.controller;
 import com.pauta.aplicacao.model.Pauta;
 import com.pauta.aplicacao.service.PautaService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -17,19 +23,24 @@ public class PautaController {
         this.pautaService = pautaService;
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Pauta> buscarPautaPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(pautaService.buscarPorId(id));
-    }
     @GetMapping
-    public ResponseEntity<List<Pauta>> listarPautas() {
-        List<Pauta> pautas = pautaService.buscarPautas();
-        return ResponseEntity.ok(pautas);
+    public List<Pauta> buscarPautas() {
+        return pautaService.buscarPautas();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Pauta> buscarPorId(@PathVariable Long id) {
-        Pauta pauta = pautaService.buscarPorId(id);
-        return ResponseEntity.ok(pauta);
+        return ResponseEntity.of(pautaService.buscarPorId(id));
+    }
+
+    @PostMapping
+    public Pauta criarPauta(@RequestBody Pauta pauta) {
+        return pautaService.inserirPauta(pauta);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarPauta(@PathVariable Long id) {
+        pautaService.deletarPautaPorId(id);
+        return ResponseEntity.noContent().build();
     }
 }
