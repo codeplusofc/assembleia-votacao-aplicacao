@@ -1,4 +1,10 @@
-package PACKAGE_NAME;
+public class PautaInexistenteException extends Exception {
 
-public class PautaInexistenteException {
+    public PautaInexistenteException() {
+        super("Pauta inexistente!");
+    }
+
+    public PautaInexistenteException(String mensagem) {
+        super(mensagem);
+    }
 }
